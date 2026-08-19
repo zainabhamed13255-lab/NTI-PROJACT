@@ -1,0 +1,129 @@
+<section class="page">
+
+  <h1>Customers</h1>
+
+  @if (loading()) {
+    <p>Loading customers...</p>
+  }
+
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+
+
+  <div class="customer-list">
+
+    @for (customer of customers(); track customer._id) {
+
+      <article class="customer-card">
+
+        <h2>
+          {{ customer.name }}
+        </h2>
+
+        <p>
+          Email:
+          {{ customer.email }}
+        </p>
+
+        <p>
+          Phone:
+          {{ customer.phone }}
+        </p>
+
+        <p>
+          City:
+          {{ customer.city }}
+        </p>
+
+
+        <button
+          type="button"
+          (click)="deleteCustomer(customer._id)"
+        >
+          Delete
+        </button>
+
+        <button
+          type="button"
+          (click)="startEdit(customer)"
+        >
+          Edit
+        </button>
+
+      </article>
+
+    } @empty {
+
+      <p>No customers found.</p>
+
+    }
+
+  </div>
+
+
+  <section class="form-section">
+
+    <h2>
+      Add Customer
+    </h2>
+
+    <form (ngSubmit)="saveCustomer()">
+
+      <label>
+        Name
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          required
+        />
+      </label>
+
+
+      <label>
+        Email
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          required
+        />
+      </label>
+
+
+      <label>
+        Phone
+
+        <input
+          type="tel"
+          name="phone"
+          [(ngModel)]="form.phone"
+          required
+        />
+      </label>
+
+
+      <label>
+        City
+
+        <input
+          type="text"
+          name="city"
+          [(ngModel)]="form.city"
+          required
+        />
+      </label>
+
+
+      <button type="submit">
+        Save Customer
+      </button>
+
+    </form>
+
+  </section>
+
+</section>

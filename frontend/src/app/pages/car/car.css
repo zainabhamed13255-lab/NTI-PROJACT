@@ -1,0 +1,44 @@
+.page {
+  width: min(1100px, 92%);
+  margin: 2rem auto;
+}
+
+.form-section {
+  background: white;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 0.75rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.car-list {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(250px, 1fr)
+    );
+  gap: 1rem;
+}
+
+.car-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}

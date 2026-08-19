@@ -1,0 +1,259 @@
+<section class="page">
+
+  <h1>Cars</h1>
+
+  @if (loading()) {
+    <p>Loading cars...</p>
+  }
+
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+
+
+  <div class="car-list">
+
+    @for (car of cars(); track car._id) {
+
+      <article class="car-card">
+
+        <h2>
+          {{ car.brand }} {{ car.model }}
+        </h2>
+
+        <p>
+          {{ car.description }}
+        </p>
+
+        <p>
+          Year:
+          {{ car.year }}
+        </p>
+
+        <p>
+          Price:
+          {{ car.price }}
+          EGP
+        </p>
+
+        <p>
+          Color:
+          {{ car.color }}
+        </p>
+
+        <p>
+          Fuel Type:
+          {{ car.fuelType }}
+        </p>
+
+        <p>
+          Transmission:
+          {{ car.transmission }}
+        </p>
+
+        <p>
+          Mileage:
+          {{ car.mileage }}
+          km
+        </p>
+
+        <p>
+          Status:
+          @if (car.active) {
+            Available
+          } @else {
+            Not Available
+          }
+        </p>
+
+
+        <button
+          type="button"
+          (click)="deleteCar(car._id)"
+        >
+          Delete
+        </button>
+
+        <button
+          type="button"
+          (click)="startEdit(car)"
+        >
+          Edit
+        </button>
+
+      </article>
+
+    } @empty {
+
+      <p>No cars found.</p>
+
+    }
+
+  </div>
+
+
+  <section class="form-section">
+
+    <h2>
+      Add Car
+    </h2>
+
+    <form (ngSubmit)="saveCar()">
+
+      <label>
+        Brand
+
+        <input
+          type="text"
+          name="brand"
+          [(ngModel)]="form.brand"
+          required
+        />
+      </label>
+
+
+      <label>
+        Model
+
+        <input
+          type="text"
+          name="model"
+          [(ngModel)]="form.model"
+          required
+        />
+      </label>
+
+
+      <label>
+        Year
+
+        <input
+          type="number"
+          name="year"
+          [(ngModel)]="form.year"
+          min="1900"
+          required
+        />
+      </label>
+
+
+      <label>
+        Description
+
+        <textarea
+          name="description"
+          [(ngModel)]="form.description"
+          required
+        ></textarea>
+      </label>
+
+
+      <label>
+        Price
+
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="form.price"
+          min="0"
+          required
+        />
+      </label>
+
+
+      <label>
+        Color
+
+        <input
+          type="text"
+          name="color"
+          [(ngModel)]="form.color"
+          required
+        />
+      </label>
+
+
+      <label>
+        Fuel Type
+
+        <select
+          name="fuelType"
+          [(ngModel)]="form.fuelType"
+        >
+
+          <option value="Petrol">
+            Petrol
+          </option>
+
+          <option value="Diesel">
+            Diesel
+          </option>
+
+          <option value="Electric">
+            Electric
+          </option>
+
+          <option value="Hybrid">
+            Hybrid
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <label>
+        Transmission
+
+        <select
+          name="transmission"
+          [(ngModel)]="form.transmission"
+        >
+
+          <option value="Automatic">
+            Automatic
+          </option>
+
+          <option value="Manual">
+            Manual
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <label>
+        Mileage
+       <input
+          type="number"
+          name="mileage"
+          [(ngModel)]="form.mileage"
+          min="0"
+          required
+        />
+      </label>
+
+
+      <label>
+
+        <input
+          type="checkbox"
+          name="active"
+          [(ngModel)]="form.active"
+        />
+
+        Available
+
+      </label>
+
+
+      <button type="submit">
+        Save Car
+      </button>
+
+    </form>
+
+  </section>
+
+</section>
